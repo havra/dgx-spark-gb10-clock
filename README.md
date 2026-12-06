@@ -7,11 +7,12 @@ the wild have shown roughly 611 MHz / 12.5 W) until the power cord is
 pulled. `nvidia-smi` may show no throttle reason.
 
 Christopher Owen described the failure in
-[Your DGX Spark's clock is a ticking time bomb](https://x.com). This
-repository records the workaround Ricardo Havranek applied, with Grok Bot,
-on a pair of Sparks: **turn off chrony's hardware-clock sync (`rtcsync`)
-so the kernel stops those periodic RTC writes.** No reboot and no GRUB
-change are required. Restart the chrony service after editing its config.
+[Your DGX Spark's clock is a ticking time bomb. Here's how to defuse it.](https://x.com/christopherowen/status/2129211527328645309)
+(X, 5 Dec 2026). This repository records the workaround Ricardo Havranek
+applied, with Grok Bot, on a pair of Sparks: **turn off chrony's
+hardware-clock sync (`rtcsync`) so the kernel stops those periodic RTC
+writes.** No reboot and no GRUB change are required. Restart the chrony
+service after editing its config.
 
 ## Built with Grok / Grok Bot
 
