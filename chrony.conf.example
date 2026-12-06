@@ -1,0 +1,15 @@
+# Example chrony snippet for NVIDIA DGX Spark (GB10).
+# The important part: do NOT enable rtcsync. That flag tells the kernel
+# to periodically write the system clock back to the hardware clock.
+# On GB10 those RTC writes can collide with Embedded Controller mailbox
+# traffic used for fans and thermals.
+#
+# This is an example, not your live file. Merge the idea into your
+# distribution's chrony.conf and restart chrony only (no host reboot,
+# no GRUB change).
+
+# pool or servers as usual, e.g.:
+# sourcedir /run/chrony-dhcp
+# makestep 1.0 3
+
+# Do not include: rtcsync
